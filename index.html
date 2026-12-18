@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kshamith C. Hanji — Computer Science and Engineering student, software developer and aspiring AI/ML engineer.">
+  <meta name="author" content="Kshamith C. Hanji">
+  <meta name="theme-color" content="#10152b">
+  <title>Kshamith C. Hanji | Developer Portfolio & Resume</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: rgba(19, 27, 51, .78);
+      --surface-strong: #151e38;
+      --text: #f4f6ff;
+      --muted: #b2bdd5;
+      --accent: #9c8cff;
+      --accent-2: #65c7ff;
+      --line: rgba(190, 205, 255, .16);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(93, 78, 190, .34), transparent 36%),
+        radial-gradient(ellipse at 88% 18%, rgba(34, 143, 195, .22), transparent 34%),
+        linear-gradient(135deg, #0b1020 0%, #11152d 48%, #101b32 100%);
+      min-height: 100vh;
+    }
+    a { color: #a9dfff; text-decoration: none; }
+    a:hover { color: #d8cfff; text-decoration: underline; }
+    .skip-link { position: absolute; left: -9999px; top: 0; }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 20; background: #fff; color: #111; padding: .6rem 1rem; }
+    .wrap { width: min(var(--max), calc(100% - 2.5rem)); margin: 0 auto; }
+    header { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { font-weight: 750; letter-spacing: .04em; color: var(--text); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .9rem; }
+    nav a { color: var(--muted); }
+    .hero { padding: 6rem 0 4.5rem; }
+    .eyebrow { color: #b9b0ff; text-transform: uppercase; letter-spacing: .17em; font-size: .76rem; font-weight: 700; }
+    h1 { max-width: 850px; margin: .6rem 0 1rem; font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: 1.04; letter-spacing: -.055em; }
+    .gradient-text { background: linear-gradient(100deg, #d6caff, #8bdcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .headline { font-size: clamp(1.15rem, 2.4vw, 1.55rem); color: #d6def1; margin: 0 0 1rem; }
+    .intro { max-width: 720px; color: var(--muted); font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .button { display: inline-block; padding: .78rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); font-weight: 650; }
+    .button.primary { color: #11152a; border: 0; background: linear-gradient(100deg, #c7baff, #83d9ff); }
+    .button.secondary { color: var(--text); background: rgba(255,255,255,.04); }
+    main { padding-bottom: 4rem; }
+    section { padding: 2.2rem 0; scroll-margin-top: 1.5rem; }
+    .section-heading { margin: 0 0 1.2rem; font-size: 1.5rem; letter-spacing: -.025em; }
+    .section-heading:after { content: ""; display: block; width: 54px; height: 3px; margin-top: .55rem; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.45rem; box-shadow: 0 18px 55px rgba(0,0,0,.13); backdrop-filter: blur(12px); }
+    .summary { color: #d0d9ed; max-width: 900px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .item h3 { margin: 0 0 .25rem; font-size: 1.08rem; }
+    .meta { color: #b8c5df; font-size: .91rem; margin: 0 0 .7rem; }
+    .item p { color: var(--muted); margin: .45rem 0 0; }
+    .item ul { color: var(--muted); margin: .55rem 0 0; padding-left: 1.2rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .tag { border: 1px solid var(--line); background: rgba(255,255,255,.045); border-radius: 999px; padding: .42rem .78rem; color: #dce6fa; font-size: .9rem; }
+    .project-links { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: 1rem; font-size: .92rem; }
+    .contact-list { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); color: #8f9bb5; padding: 1.5rem 0 2.5rem; font-size: .88rem; }
+    .note { color: #8998b8; font-size: .86rem; }
+    @media (max-width: 700px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { gap: .7rem 1rem; }
+      .hero { padding: 4rem 0 3rem; }
+      .grid { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 1.5rem, var(--max)); }
+      .panel { padding: 1.1rem; }
+    }
+    @media print {
+      :root { color-scheme: light; --text: #111; --muted: #333; --line: #d7d7d7; }
+      body { background: #fff !important; color: #111 !important; font: 10.5pt/1.4 Arial, sans-serif; }
+      header, .actions, footer, .note { display: none !important; }
+      .wrap { width: 100%; }
+      .hero { padding: 0 0 1rem; }
+      h1 { font-size: 25pt; color: #111; }
+      .gradient-text { color: #111; background: none; }
+      .headline, .intro, .summary, .meta, .item p, .item ul, .contact-list { color: #222 !important; }
+      section { padding: .7rem 0; break-inside: avoid; }
+      .panel { background: #fff; border: 0; box-shadow: none; padding: 0; }
+      .grid { gap: .6rem; }
+      a { color: #111; text-decoration: none; }
+      .tag { border: 1px solid #bbb; color: #111; background: #fff; }
+      .section-heading { font-size: 13pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">KSHAMITH C. HANJI</a>
+      <nav aria-label="Main navigation">
+        <a href="#summary">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Computer Science &amp; Engineering Undergraduate</p>
+      <h1 id="page-title">Kshamith C. <span class="gradient-text">Hanji</span></h1>
+      <p class="headline">Aspiring Software Developer | Exploring AI &amp; Machine Learning</p>
+      <p class="intro">Computer Science and Engineering student focused on building practical software, learning modern development tools, and turning ideas into working applications.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore Projects</a>
+        <a class="button secondary" href="https://www.linkedin.com/in/kshamith-c-hanji-a5b339457/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        <button class="button secondary" onclick="window.print()" type="button" style="font:inherit;cursor:pointer">Print / Save Resume</button>
+      </div>
+    </section>
+  </div>
+
+  <main class="wrap" id="main">
+    <section id="summary" aria-labelledby="summary-title">
+      <h2 class="section-heading" id="summary-title">Professional Summary</h2>
+      <div class="panel">
+        <p class="summary">Computer Science and Engineering undergraduate at BGS College of Engineering and Technology with an interest in software engineering and applied AI. Building hands-on experience through academic and independent projects involving Java, Python, backend development, databases, and collaborative version control. Interested in opportunities to learn, contribute to engineering teams, and develop reliable, user-focused software.</p>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 class="section-heading" id="education-title">Education</h2>
+      <div class="panel item">
+        <h3>BGS College of Engineering and Technology</h3>
+        <p class="meta">Bachelor of Engineering (B.E.) · Computer Science and Engineering · Expected 2029</p>
+        <p>Undergraduate coursework and project work in computer science and software development.</p>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 class="section-heading" id="skills-title">Technical Skills</h2>
+      <div class="panel">
+        <div class="tags" aria-label="Technical skills">
+          <span class="tag">Java</span>
+          <span class="tag">Python</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">React</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">AI / ML exploration</span>
+        </div>
+        <p class="note">Skills listed here are based on project and study context currently available; proficiency levels will be refined against the LinkedIn profile.</p>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-heading" id="projects-title">Selected Projects</h2>
+      <div class="grid">
+        <article class="panel item">
+          <h3>Inventrix — Inventory &amp; Sales Management System</h3>
+          <p class="meta">Java 21 · Spring Boot · MySQL · React</p>
+          <p>Developing an inventory and sales management application designed to support product, supplier, customer, stock, and billing workflows.</p>
+          <ul>
+            <li>Implemented backend APIs for core inventory entities and stock movements.</li>
+            <li>Built billing workflows with GST invoice data and invoice cancellation.</li>
+            <li>Added authentication and role-based access control to the backend.</li>
+          </ul>
+          <div class="project-links"><a href="https://github.com/kshamithC/inventrix" target="_blank" rel="noopener noreferrer">GitHub repository</a><a href="https://github.com/kshamithC/inventory-sales-management-system" target="_blank" rel="noopener noreferrer">Related repository</a></div>
+        </article>
+        <article class="panel item">
+          <h3>Resolve IQ — AI Complaint Triage Prototype</h3>
+          <p class="meta">AI Studio · Generative AI · GitHub</p>
+          <p>Created a prototype exploring AI-assisted complaint triage and routing, with the project work published on GitHub.</p>
+          <div class="project-links"><a href="https://github.com/kshamithC/ResolveIQ" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+        </article>
+        <article class="panel item">
+          <h3>PatchPilot AI</h3>
+          <p class="meta">AI / ML project exploration · Python-oriented</p>
+          <p>Independent project repository exploring an AI-focused software development idea. Project scope and implementation details will be updated from the source profile and repository documentation.</p>
+          <div class="project-links"><a href="https://github.com/kshamithC/patchpilot-ai" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 class="section-heading" id="contact-title">Contact &amp; Profiles</h2>
+      <div class="panel">
+        <div class="contact-list">
+          <span>Location: India</span>
+          <a href="https://www.linkedin.com/in/kshamith-c-hanji-a5b339457/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/kshamithC" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="note">Email, phone number, location details, certifications, formal experience, and additional achievements will be added only after verification from the LinkedIn profile or your confirmation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> Kshamith C. Hanji. Built with semantic HTML and responsive CSS.</div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
